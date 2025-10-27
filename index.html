@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el Amor de Mi Vida</title>
+
+    <style>
+        /* ==================================== */
+        /* ESTILOS CSS (styles.css) - ACTUALIZADO */
+        /* ==================================== */
+        
+        /* Estilo del cuerpo: fondo azul pastel */
+        body {
+            background-color: #B3E5FC; /* Azul pastel */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .contenedor-carrusel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 700px; 
+        }
+
+        /* Estilo del título */
+        .titulo-principal {
+            color: white;
+            text-align: center;
+            margin: 0 0 30px 0;
+            padding: 10px;
+            font-size: 3em; 
+            font-weight: 700;
+            /* Borde del texto (efecto outline) en azul */
+            text-shadow: 
+                -2px -2px 0 #0288D1,  
+                2px -2px 0 #0288D1,   
+                -2px 2px 0 #0288D1,   
+                2px 2px 0 #0288D1;    
+        }
+
+        /* Contenedor principal del carrusel */
+        .carrusel {
+            position: relative; 
+            width: 90vw; 
+            max-width: 600px; 
+            overflow: hidden; 
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); 
+            background-color: white; 
+        }
+
+        /* Contenedor interno de las diapositivas */
+        .slides {
+            position: relative; /* Importante para posicionar el texto */
+            display: flex;
+        }
+
+        /* Estilo de cada imagen (diapositiva) */
+        .slide-item {
+            position: relative; /* Contenedor para la imagen y el texto */
+            width: 100%;
+            flex-shrink: 0; 
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out; 
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover; 
+            border-radius: 15px; 
+        }
+        
+        /* Clase para mostrar la diapositiva activa */
+        .active {
+            display: block; 
+            opacity: 1;
+        }
+
+        /* ESTILO DEL TEXTO FINAL */
+        .texto-final {
+            position: absolute;
+            bottom: 0; /* Lo fija al pie de la imagen */
+            left: 0;
+            width: 100%;
+            background-color: rgba(2, 136, 209, 0.85); /* Fondo azul semi-transparente */
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 1.5em; /* Tamaño de letra grande */
+            font-weight: bold;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-sizing: border-box;
+            /* El texto es visible solo en el HTML, lo ocultamos/mostramos con JS */
+        }
+
+
+        /* Botones de navegación (sin cambios importantes) */
+        .btn-prev, .btn-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(4, 137, 207, 0.7); 
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background 0.3s ease, opacity 0.3s;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+        }
+
+        .btn-prev:hover, .btn-next:hover {
+            background: rgba(4, 137, 207, 1);
+        }
+
+        .btn-prev {
+            left: 10px;
+        }
+
+        .btn-next {
+            right: 10px;
+        }
+
+        .simbolo-flecha {
+            font-size: 1.8em; 
+            margin-top: 5px;
+            line-height: 1; 
+        }
+
+        .etiqueta-boton {
+            font-size: 0.8em; 
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .titulo-principal {
+                font-size: 2em;
+            }
+            .texto-final {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-carrusel">
+        <h1 class="titulo-principal">Para el amor de mi vida</h1>
+        
+        <div class="carrusel">
+            <div class="slides">
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/rFq8pQCD/Gemini-Generated-Image-wggty2wggty2wggt.png" alt="Imagen 1">
+                </div>
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/vBWsYV4R/Gemini-Generated-Image-1cxjwc1cxjwc1cxj.png" alt="Imagen 2">
+                </div>
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/zv81VGhQ/Gemini-Generated-Image-hz1dkhz1dkhz1dkh.png" alt="Imagen 3">
+                </div>
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/7YPk4bwy/Gemini-Generated-Image-kh2om7kh2om7kh2o.png" alt="Imagen 4">
+                </div>
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/1zFxBqcr/Gemini-Generated-Image-8nf9mb8nf9mb8nf9.png" alt="Imagen 5">
+                </div>
+                
+                <div class="slide-item">
+                    <img src="https://i.postimg.cc/SsbBvxgJ/Gemini-Generated-Image-1qhgcj1qhgcj1qhg.png" alt="Imagen 6">
+                    <div class="texto-final" id="mensajeFinal">
+                        YA FUE LA PASTILLA AMOR, YA FUE
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-prev" onclick="cambiarSlide(-1)">
+                <span class="etiqueta-boton">Atrás</span> 
+                <span class="simbolo-flecha">🔙</span>
+            </button>
+            <button class="btn-next" onclick="cambiarSlide(1)">
+                <span class="etiqueta-boton">Avanzar</span> 
+                <span class="simbolo-flecha">➡️</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================== */
+        /* CÓDIGO JAVASCRIPT (script.js) - ACTUALIZADO */
+        /* ========================================== */
+        let slideIndex = 0; 
+        // Ahora seleccionamos los contenedores de las diapositivas, no las imágenes directamente
+        const slides = document.querySelectorAll('.slide-item');
+        const totalSlides = slides.length;
+        const btnPrev = document.querySelector('.btn-prev');
+        const btnNext = document.querySelector('.btn-next');
+        const mensajeFinal = document.getElementById('mensajeFinal');
+
+        // Función para mostrar la diapositiva actual
+        function mostrarSlide(n) {
+            // Oculta todas las diapositivas
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.style.display = 'none';
+            });
+
+            // Calcula el nuevo índice 
+            slideIndex = (n + totalSlides) % totalSlides;
+            
+            // Muestra la diapositiva actual
+            slides[slideIndex].style.display = 'block';
+            setTimeout(() => {
+                slides[slideIndex].classList.add('active');
+            }, 10);
+
+            // --- Lógica para ocultar/mostrar botones y el texto ---
+            
+            // 1. Botón "Atrás" se oculta en la primera imagen (Índice 0)
+            if (slideIndex === 0) {
+                btnPrev.style.opacity = '0';
+                btnPrev.style.pointerEvents = 'none'; 
+            } else {
+                btnPrev.style.opacity = '1';
+                btnPrev.style.pointerEvents = 'auto'; 
+            }
+
+            // 2. Botón "Avanzar" se oculta en la ÚLTIMA imagen (Índice totalSlides - 1)
+            if (slideIndex === totalSlides - 1) {
+                btnNext.style.opacity = '0';
+                btnNext.style.pointerEvents = 'none'; 
+            } else {
+                btnNext.style.opacity = '1';
+                btnNext.style.pointerEvents = 'auto'; 
+            }
+        }
+
+        // Función que se llama al hacer clic en los botones
+        function cambiarSlide(n) {
+            let nuevoIndice = slideIndex + n;
+            
+            // Limitamos la navegación
+            if (nuevoIndice < 0) {
+                nuevoIndice = 0;
+            } else if (nuevoIndice >= totalSlides) {
+                nuevoIndice = totalSlides - 1;
+            }
+
+            mostrarSlide(nuevoIndice);
+        }
+
+        // Inicializar: mostrar la primera imagen al cargar la página
+        mostrarSlide(slideIndex);
+    </script>
+</body>
+</html>
